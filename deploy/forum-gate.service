@@ -1,6 +1,6 @@
 [Unit]
 Description=Discord Forum Gate bot
-Documentation=https://github.com/bishop-twomack/discord-forum-gate
+Documentation=https://github.com/clpsys-dev/discord-forum-gate
 After=network-online.target
 Wants=network-online.target
 

@@ -153,7 +153,7 @@ Then set a budget alert (Billing > Budgets & alerts) at $1 so any mistake reache
 Click **SSH** next to the instance to get a browser terminal, then:
 
 ```bash
-sudo apt-get update && sudo apt-get install -y git && git clone https://github.com/YOUR_USER/discord-forum-gate.git && cd discord-forum-gate
+sudo apt-get update && sudo apt-get install -y git && git clone https://github.com/clpsys-dev/discord-forum-gate.git && cd discord-forum-gate
 ```
 
 Create `.env` on the VM and paste your real values (`nano .env`, then Ctrl+O, Enter, Ctrl+X):
