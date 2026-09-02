@@ -1,0 +1,32 @@
+[Unit]
+Description=Discord Forum Gate bot
+Documentation=https://github.com/bishop-twomack/discord-forum-gate
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=__USER__
+WorkingDirectory=__DIR__
+ExecStart=/usr/bin/node src/index.js
+Environment=NODE_ENV=production
+
+# Always come back: crashes, Discord outages, VM reboots. Never give up retrying.
+Restart=always
+RestartSec=10
+StartLimitIntervalSec=0
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=forum-gate
+
+# The bot only needs outbound network and its own data directory.
+# ProtectHome is deliberately not set: the repo usually lives under /home, and
+# turning it on would hide the WorkingDirectory from the service.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=__DIR__/data
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,18 @@
+{
+  "name": "discord-forum-gate",
+  "version": "1.0.0",
+  "description": "Discord bot that time-gates new members out of forum channels until they have been in the server long enough.",
+  "main": "src/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/index.js",
+    "invite": "node src/invite.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "discord.js": "^14.16.3",
+    "dotenv": "^16.4.5"
+  }
+}
