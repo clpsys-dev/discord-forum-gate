@@ -163,7 +163,7 @@ cp .env.example .env && nano .env
 ```
 
 Then run the setup script — it installs Node, adds a swap file, creates a service user, installs
-dependencies, and registers the bot as a systemd service:
+dependencies, installs the app to `/opt/forum-gate`, and registers it as a systemd service:
 
 ```bash
 sudo bash deploy/setup-vm.sh
@@ -184,8 +184,8 @@ You should see `logged in as ...`, `slash commands registered`, and `gate active
 | --- | --- |
 | Live logs | `sudo journalctl -u forum-gate -f` |
 | Is it running | `sudo systemctl status forum-gate` |
-| Edit settings | `sudo nano .env` then `sudo systemctl restart forum-gate` |
-| Deploy new code | `sudo bash deploy/update.sh` |
+| Edit settings | `sudo nano /opt/forum-gate/.env` then `sudo systemctl restart forum-gate` |
+| Deploy new code | `sudo bash /opt/forum-gate/deploy/update.sh` |
 
 The service is `Restart=always` with no retry limit, so it recovers from crashes, Discord outages,
 and VM reboots on its own.

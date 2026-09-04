@@ -32,6 +32,30 @@ if [[ ! -f "$REPO_DIR/.env" ]]; then
   exit 1
 fi
 
+# --- Install location ------------------------------------------------------
+# The service runs as a dedicated system user, which cannot traverse a mode-700
+# home directory. Running straight from a clone in /home therefore fails with
+# "Failed at step CHDIR ... Permission denied", so the app always gets installed
+# under /opt. The clone stays where it is; it is only the source.
+APP_DIR="/opt/forum-gate"
+if [[ "$REPO_DIR" != "$APP_DIR" ]]; then
+  echo "==> Installing app to $APP_DIR"
+  mkdir -p "$APP_DIR"
+  # An .env already living in APP_DIR is the live one - never clobber it.
+  live_env=""
+  if [[ -f "$APP_DIR/.env" ]]; then
+    live_env="$(mktemp)"
+    cp -a "$APP_DIR/.env" "$live_env"
+  fi
+  cp -a "$REPO_DIR/." "$APP_DIR/"
+  if [[ -n "$live_env" ]]; then
+    cp -a "$live_env" "$APP_DIR/.env"
+    rm -f "$live_env"
+  fi
+  REPO_DIR="$APP_DIR"
+  echo "    (edit $APP_DIR/.env from now on, not the clone)"
+fi
+
 echo "==> Installing base packages"
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq
