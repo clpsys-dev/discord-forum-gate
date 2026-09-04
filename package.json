@@ -7,7 +7,8 @@
   "scripts": {
     "start": "node src/index.js",
     "invite": "node src/invite.js",
-    "ids": "node src/ids.js"
+    "ids": "node src/ids.js",
+    "doctor": "node src/doctor.js"
   },
   "engines": {
     "node": ">=18"
