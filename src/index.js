@@ -38,7 +38,7 @@ const client = new Client({
 
 const commands = [
   new SlashCommandBuilder()
-    .setName('gate')
+    .setName('guard')
     .setDescription('Manage the new-member forum gate')
     .setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild)
     .setDMPermission(false)
@@ -196,7 +196,7 @@ async function handlePending(interaction) {
 }
 
 client.on(Events.InteractionCreate, async (interaction) => {
-  if (!interaction.isChatInputCommand() || interaction.commandName !== 'gate') return;
+  if (!interaction.isChatInputCommand() || interaction.commandName !== 'guard') return;
   const sub = interaction.options.getSubcommand();
   try {
     if (sub === 'status') return await handleStatus(interaction);

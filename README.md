@@ -71,12 +71,12 @@ npm start
 In Discord, run:
 
 ```
-/gate setup
+/guard setup
 ```
 
 This writes the permission overwrites on every channel in `FORUM_CHANNEL_IDS`: `@everyone` loses
 Create Posts / Send Messages in Posts, the Trusted role and your staff roles keep them. Run
-`/gate setup preview:true` first if you want to see the plan without changing anything.
+`/guard setup preview:true` first if you want to see the plan without changing anything.
 
 ## Commands
 
@@ -84,13 +84,13 @@ All are admin-gated (Manage Server) and reply privately.
 
 | Command | Does |
 | --- | --- |
-| `/gate setup [preview]` | Applies the forum permission overwrites |
-| `/gate status [member]` | Time in server, time remaining, whether they're unlocked |
-| `/gate approve <member>` | Skips the wait for one person |
-| `/gate revoke <member>` | Removes access and puts them back under the gate |
-| `/gate pending` | Lists everyone still waiting, soonest first |
-| `/gate sweep` | Forces an immediate re-check of all members |
-| `/gate config` | Shows the current settings |
+| `/guard setup [preview]` | Applies the forum permission overwrites |
+| `/guard status [member]` | Time in server, time remaining, whether they're unlocked |
+| `/guard approve <member>` | Skips the wait for one person |
+| `/guard revoke <member>` | Removes access and puts them back under the gate |
+| `/guard pending` | Lists everyone still waiting, soonest first |
+| `/guard sweep` | Forces an immediate re-check of all members |
+| `/guard config` | Shows the current settings |
 
 ## Notes
 
@@ -101,7 +101,7 @@ All are admin-gated (Manage Server) and reply privately.
   itself, so there is nothing to lose if that file is deleted.
 - Changing `WAIT_MINUTES` takes effect on the next sweep. Shortening it unlocks anyone who now
   qualifies; lengthening it does **not** take access back from people already promoted — use
-  `/gate revoke` for that.
+  `/guard revoke` for that.
 
 ## Running it 24/7 on a free Google Cloud VM
 
@@ -176,7 +176,7 @@ sudo journalctl -u forum-gate -f
 ```
 
 You should see `logged in as ...`, `slash commands registered`, and `gate active`. Then run
-`/gate setup` in Discord.
+`/guard setup` in Discord.
 
 ### Day-to-day
 

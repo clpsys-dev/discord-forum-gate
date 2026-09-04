@@ -99,7 +99,7 @@ client.once(Events.ClientReady, async (c) => {
       continue;
     }
 
-    // The real question: has /gate setup actually been run here?
+    // The real question: has /guard setup actually been run here?
     const everyoneCanPost = channel.permissionsFor(full.roles.everyone).has(PermissionFlagsBits.SendMessages);
     const trustedRole = await full.roles.fetch(config.trustedRoleId).catch(() => null);
     const trustedCanPost = trustedRole
@@ -108,10 +108,10 @@ client.once(Events.ClientReady, async (c) => {
 
     if (everyoneCanPost) {
       bad('"' + channel.name + '" is NOT locked - anyone can post there',
-        'Run /gate setup in Discord.');
+        'Run /guard setup in Discord.');
     } else if (!trustedCanPost) {
       bad('"' + channel.name + '" is locked, but the trusted role cannot post either',
-        'Run /gate setup to rewrite the overwrites.');
+        'Run /guard setup to rewrite the overwrites.');
     } else {
       ok('"' + channel.name + '" is gated correctly (@everyone denied, trusted role allowed)');
     }
