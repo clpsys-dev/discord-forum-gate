@@ -178,7 +178,7 @@ async function handleSweep(interaction) {
 
 async function handlePending(interaction) {
   await interaction.deferReply({ flags: MessageFlags.Ephemeral });
-  const members = await interaction.guild.members.fetch();
+  const members = await gate.fetchAllMembers(interaction.guild);
   const waiting = [];
   for (const member of members.values()) {
     if (member.user.bot) continue;

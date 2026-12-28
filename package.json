@@ -6,6 +6,7 @@
   "type": "commonjs",
   "scripts": {
     "start": "node src/index.js",
+    "test": "node --test",
     "invite": "node src/invite.js",
     "ids": "node src/ids.js",
     "doctor": "node src/doctor.js"

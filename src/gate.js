@@ -104,6 +104,25 @@ async function applyRestricted(member) {
   }
 }
 
+let pendingFetch = null;
+
+/**
+ * Fetch every member. Discord rate-limits this request, so callers that overlap share
+ * one request, and a refused request is retried once after the wait Discord asks for.
+ */
+function fetchAllMembers(guild) {
+  if (!pendingFetch) {
+    pendingFetch = guild.members.fetch()
+      .catch(async (err) => {
+        if (err.name !== 'GatewayRateLimitError') throw err;
+        await new Promise((r) => setTimeout(r, err.data.retry_after * 1000 + 250));
+        return guild.members.fetch();
+      })
+      .finally(() => { pendingFetch = null; });
+  }
+  return pendingFetch;
+}
+
 /**
  * Re-check every member. Runs on a timer and at startup, so restarts, downtime,
  * and members who joined before the bot existed are all handled.
@@ -112,7 +131,7 @@ async function sweep(guild) {
   const result = { checked: 0, promoted: 0, restricted: 0 };
   let members;
   try {
-    members = await guild.members.fetch();
+    members = await fetchAllMembers(guild);
   } catch (err) {
     console.error('[gate] member fetch failed (is the SERVER MEMBERS INTENT enabled?):', err.message);
     return result;
@@ -243,6 +262,7 @@ module.exports = {
   promote,
   demote,
   applyRestricted,
+  fetchAllMembers,
   sweep,
   isGatedForum,
   inGatedForum,
